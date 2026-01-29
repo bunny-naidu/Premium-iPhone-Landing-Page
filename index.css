@@ -1,0 +1,1075 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1d1d1f;
+    --accent-color: #0071e3;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --card-bg: #f5f5f7;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #1d1d1f;
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+/* Section Common */
+section {
+    padding: 120px 0;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.section-tag {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #86868b;
+}
+
+.section-title {
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.section-desc {
+    font-size: 1.5rem;
+    color: #a1a1a6;
+    max-width: 600px;
+    font-weight: 500;
+    margin: 0 auto 40px auto;
+}
+
+.display-showcase {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px;
+}
+
+.display-image {
+    width: 100%;
+    max-width: 1000px;
+    border-radius: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+.display-showcase:hover .lens-flare {
+    animation: flare-sweep 1.2s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+}
+
+.display-showcase:hover .display-image {
+    transform: translateY(-10px) rotateX(4deg) rotateY(-2deg) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.parallax-text {
+    display: inline-block;
+    transition: transform 0.1s linear;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 100px 0;
+    min-height: 90vh;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 5.5rem;
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1;
+    opacity: 0;
+    animation: reveal-text 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intelligence-e {
+    background: linear-gradient(135deg,
+            #6633ff 0%,
+            #33bbff 25%,
+            #ff66cc 50%,
+            #33bbff 75%,
+            #6633ff 100%);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: intelligence-shimmer 4s linear infinite;
+    display: inline-block;
+}
+
+@keyframes intelligence-shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.hero-subtitle {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-top: 5px;
+    background: linear-gradient(135deg,
+            #6633ff 0%,
+            #33bbff 25%,
+            #ff66cc 50%,
+            #33bbff 75%,
+            #6633ff 100%);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation: reveal-text 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards, intelligence-shimmer 4s linear infinite;
+}
+
+.hero-description {
+    font-size: 1.4rem;
+    color: #86868b;
+    margin: 25px 0;
+    line-height: 1.4;
+    max-width: 500px;
+    opacity: 0;
+    animation: reveal-text 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+@keyframes reveal-text {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.hero-description b,
+.hero-description strong {
+    color: #1d1d1f;
+    font-weight: 600;
+}
+
+.hero-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.hero-features li {
+    font-size: 0.95rem;
+    color: #86868b;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-features li span {
+    font-weight: 700;
+    color: #1d1d1f;
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+.parallax-container {
+    perspective: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+    /* Compact hero section */
+    position: relative;
+    overflow: visible;
+}
+
+.hero-parallax-img {
+    width: 100%;
+    max-width: 450px;
+    /* Detailed compact scale */
+    height: 550px;
+    /* Detailed compact scale */
+    object-fit: contain;
+    border-radius: 60px;
+    /* Added curves */
+    image-rendering: high-quality;
+    transform: scale(1.0);
+    filter: brightness(1.05) contrast(1.02) saturate(1.05);
+    box-shadow: none;
+    /* Explicitly removed */
+    animation: hero-float 8s ease-in-out infinite;
+    /* Slow, small movement */
+}
+
+@keyframes hero-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* Display Section */
+.display-section .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.display-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 40px;
+    transition: transform 0.4s ease;
+}
+
+.display-image:hover {
+    transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+}
+
+/* Camera Section */
+.camera-grid {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.camera-visual {
+    perspective: 1200px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.camera-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 30px;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.2, 1), box-shadow 0.8s ease;
+    cursor: pointer;
+}
+
+.lens-flare {
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 300%;
+    height: 100%;
+    background: linear-gradient(110deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 60%,
+            rgba(255, 255, 255, 0) 100%);
+    z-index: 5;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.camera-visual:hover .lens-flare {
+    animation: flare-sweep 1.2s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+}
+
+.camera-visual:hover .camera-image {
+    transform: rotateY(-10deg) rotateX(5deg) scale(1.03);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Feature 3: Depth of Field Blur */
+.camera-section.bokeh-active .camera-text,
+.camera-section.bokeh-active .section-tag {
+    filter: blur(4px);
+    opacity: 0.6;
+    transition: all 0.6s ease;
+}
+
+/* Feature 5: Liquid Retina Glass Reflection */
+.hero-parallax-img,
+.display-image,
+.colors-image {
+    position: relative;
+}
+
+.reflection-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    mix-blend-mode: overlay;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+    background: linear-gradient(105deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 60%,
+            rgba(255, 255, 255, 0) 100%);
+}
+
+.hero-parallax-img:hover .reflection-overlay,
+.display-image:hover .reflection-overlay,
+.colors-image:hover .reflection-overlay {
+    opacity: 1;
+}
+
+@keyframes flare-sweep {
+    0% {
+        left: -150%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Performance Section */
+.chip-showcase {
+    display: flex;
+    justify-content: center;
+    padding: 100px 0;
+    perspective: 1000px;
+}
+
+.chip-parallax-container {
+    position: relative;
+    width: 100%;
+    height: 1150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.chip-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chip-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    background: radial-gradient(circle, rgba(163, 124, 240, 0.4) 0%, rgba(163, 124, 240, 0) 70%);
+    filter: blur(20px);
+    opacity: 0.5;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1;
+}
+
+.a18-chip {
+    width: 180px;
+    height: 180px;
+    background: #111;
+    border: 2px solid #a37cf0;
+    border-radius: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(163, 124, 240, 0.2);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chip-label {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #a37cf0;
+    z-index: 3;
+    letter-spacing: -2px;
+}
+
+.chip-circuits {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 10% 10%, rgba(163, 124, 240, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 90% 90%, rgba(163, 124, 240, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.5;
+}
+
+.chip-stat {
+    position: absolute;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.chip-stat.t1 {
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+}
+
+.chip-stat.t2 {
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+}
+
+.chip-stat.t3 {
+    left: -140px;
+    top: 50%;
+    transform: translateY(-50%) translateX(20px);
+}
+
+.chip-stat.t4 {
+    right: -140px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-20px);
+}
+
+/* Hover Effects */
+.chip-container:hover {
+    transform: scale(1.1) rotateY(10deg);
+}
+
+.chip-container:hover .a18-chip {
+    border-color: #fff;
+    box-shadow: 0 0 50px rgba(163, 124, 240, 0.6);
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+.chip-container:hover .chip-glow {
+    opacity: 1;
+    transform: scale(1.4);
+}
+
+.chip-container:hover .chip-label {
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.chip-container:hover .chip-stat {
+    opacity: 1;
+}
+
+.chip-container:hover .chip-stat.t1 {
+    transform: translateX(-50%) translateY(-20px);
+}
+
+.chip-container:hover .chip-stat.t2 {
+    transform: translateX(-50%) translateY(20px);
+}
+
+.chip-container:hover .chip-stat.t3 {
+    transform: translateY(-50%) translateX(-40px);
+}
+
+.chip-container:hover .chip-stat.t4 {
+    transform: translateY(-50%) translateX(40px);
+}
+
+@keyframes neon-pulse {
+    0% {
+        box-shadow: 0 0 20px rgba(163, 124, 240, 0.4);
+    }
+
+    100% {
+        box-shadow: 0 0 60px rgba(163, 124, 240, 0.8), inset 0 0 20px rgba(163, 124, 240, 0.4);
+    }
+}
+
+/* Colors Section */
+.color-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.color-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+.color-dot.active {
+    border-color: #000;
+}
+
+.white {
+    background-color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.black {
+    background-color: #1f2020;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.colors-image {
+    width: 100%;
+    max-width: 1000px;
+    /* Significantly enlarged */
+    margin: 20px auto;
+    display: block;
+    border-radius: 0;
+    /* Remove radius to avoid frame look */
+    transition: opacity 0.5s ease-in-out, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: brightness(1.02) contrast(1.05);
+    /* Helps white phone blend with section bg */
+}
+
+/* Animations */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+    transition: none;
+}
+
+.scroll-reveal.visible {
+    animation: liquid-reveal 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.scroll-reveal.visible:nth-child(even) {
+    animation-delay: 0.1s;
+}
+
+@keyframes liquid-reveal {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+        filter: blur(10px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.02);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Feature 4: Wireless Charging Section */
+.charging-section {
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+.charging-grid {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.charging-visual {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.charging-pad {
+    position: absolute;
+    bottom: 100px;
+    width: 350px;
+    height: 40px;
+    background: #e1e1e3;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transform: rotateX(60deg);
+}
+
+.pad-surface {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: #f5f5f7;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.phone-placement-view {
+    position: relative;
+    width: 400px;
+    /* Wider for horizontal view */
+    z-index: 10;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(-120px) scale(0.9);
+}
+
+.phone-charging-img {
+    width: 100%;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+}
+
+.charging-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(52, 199, 89, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 50%;
+}
+
+.charging-visual:hover .phone-placement-view {
+    transform: translateY(10px) scale(1);
+    /* Smooth placement onto pad */
+}
+
+.charging-visual:hover .charging-indicator {
+    opacity: 1;
+    animation: chargingPulse 2s infinite alternate;
+}
+
+@keyframes chargingPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.5;
+    }
+}
+
+/* Footer */
+.apple-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 50px 0;
+    text-align: center;
+    color: #86868b;
+    font-size: 0.8rem;
+}
+
+/* Specs Drawer */
+.specs-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 400px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    z-index: 2000;
+    padding: 60px 40px;
+    transition: right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.05);
+}
+
+.specs-drawer.active {
+    right: 0;
+}
+
+.specs-drawer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.specs-list {
+    list-style: none;
+}
+
+.specs-list li {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.specs-drawer.active .specs-list li {
+    animation: fade-in-left 0.5s forwards;
+}
+
+.specs-drawer.active .specs-list li:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.specs-drawer.active .specs-list li:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.specs-drawer.active .specs-list li:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.specs-drawer.active .specs-list li:nth-child(4) {
+    animation-delay: 0.5s;
+}
+
+.specs-drawer.active .specs-list li:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+.colors-section .section-title {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+@keyframes fade-in-left {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.close-specs {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #1d1d1f;
+}
+
+.view-specs-btn {
+    margin-top: 40px;
+    padding: 12px 25px;
+    border-radius: 20px;
+    background: #111;
+    color: #fff;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.view-specs-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Tablet Breakpoint (769px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 900px;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .section-title {
+        font-size: 3.2rem;
+    }
+
+    .hero-parallax-img {
+        max-width: 400px;
+        height: 500px;
+    }
+
+    .charging-grid,
+    .camera-grid {
+        gap: 40px;
+    }
+
+    .chip-parallax-container {
+        height: 800px;
+    }
+}
+
+/* Mobile Breakpoint (Max 768px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 30px;
+    }
+
+    /* Navigation */
+    .nav-content {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .logo {
+        display: none;
+        /* Simplify for mobile */
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-subtitle {
+        font-size: 2.2rem;
+    }
+
+    .hero-description {
+        margin: 25px auto;
+        font-size: 1.2rem;
+    }
+
+    .hero-features {
+        justify-content: center;
+    }
+
+    .parallax-container {
+        min-height: 450px;
+    }
+
+    .hero-parallax-img {
+        max-width: 320px;
+        height: 400px;
+    }
+
+    /* Common Section Stacking */
+    .display-section .container,
+    .camera-grid,
+    .charging-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+    }
+
+    .section-desc {
+        font-size: 1.2rem;
+        margin: 0 auto 30px auto;
+    }
+
+    /* Display Visuals */
+    .display-image {
+        max-width: 100%;
+    }
+
+    /* Camera Visuals */
+    .camera-image {
+        max-width: 100%;
+    }
+
+    /* Performance Section */
+    .chip-parallax-container {
+        height: 600px;
+    }
+
+    .chip-container {
+        width: 180px;
+        height: 180px;
+    }
+
+    .a18-chip {
+        width: 140px;
+        height: 140px;
+    }
+
+    .chip-label {
+        font-size: 2.5rem;
+    }
+
+    .chip-stat {
+        font-size: 0.8rem;
+        padding: 8px 15px;
+    }
+
+    .chip-stat.t3 {
+        left: -80px;
+    }
+
+    .chip-stat.t4 {
+        right: -80px;
+    }
+
+    /* Charging Section */
+    .charging-visual {
+        height: 400px;
+    }
+
+    .charging-pad {
+        width: 280px;
+    }
+
+    .phone-placement-view {
+        width: 300px;
+    }
+
+    /* Specs Drawer */
+    .specs-drawer {
+        width: 100%;
+    }
+}
+
+/* Extra Small Mobile (Max 480px) */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+
+    .nav-links a:nth-child(n+4) {
+        display: none;
+        /* Hide deeper links on tiny screens */
+    }
+
+    .chip-stat {
+        display: none;
+        /* Remove floating stats for clarity */
+    }
+}
